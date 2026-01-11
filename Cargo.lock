@@ -340,6 +340,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "counter"
+version = "0.0.0"
+dependencies = [
+ "actix-files",
+ "actix-web",
+ "pipis",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
 name = "cpufeatures"
 version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -882,8 +893,6 @@ checksum = "8b870d8c151b6f2fb93e84a13146138f05d02ed11c7e7c54f8826aaaf7c9f184"
 name = "pipis"
 version = "0.0.0"
 dependencies = [
- "actix-files",
- "actix-web",
  "wasm-bindgen",
  "web-sys",
 ]

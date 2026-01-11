@@ -1,3 +1,6 @@
+[workspace]
+members = [".", "examples/counter"]
+
 [package]
 edition = "2021"
 name = "pipis"
@@ -5,21 +8,27 @@ publish = false
 version = "0.0.0"
 
 [lib]
-crate-type = ["cdylib"]
-
-[[bin]]
-name = "server"
-path = "src/main.rs"
+crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 wasm-bindgen = "=0.2.92"
-actix-web = { version = "4", optional = true }
-actix-files = { version = "0.6", optional = true }
-
-[features]
-default = ["server"]
-server = ["actix-web", "actix-files"]
 
 [dependencies.web-sys]
 version = "=0.3.69"
-features = ['Document', 'Element', 'HtmlElement', 'Node', 'Window']
+features = [
+    "console",
+    "Document",
+    "Element",
+    "HtmlElement",
+    "Location",
+    "Node",
+    "Text",
+    "Window",
+    "HtmlInputElement",
+    "HtmlButtonElement",
+    "HtmlCanvasElement",
+    "Event",
+    "MouseEvent",
+    "InputEvent",
+    "Comment",
+]
