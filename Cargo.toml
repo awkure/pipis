@@ -1,0 +1,32 @@
+[package]
+authors = ["The wasm-bindgen Developers"]
+edition = "2021"
+name = "pipis"
+publish = false
+version = "0.0.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[[bin]]
+name = "server"
+path = "src/main.rs"
+
+[dependencies]
+wasm-bindgen = "=0.2.92"
+actix-web = { version = "4", optional = true }
+actix-files = { version = "0.6", optional = true }
+tokio = { version = "1", features = [
+    "rt-multi-thread",
+    "macros",
+], optional = true }
+
+[features]
+server = ["actix-web", "actix-files", "tokio"]
+
+[dependencies.web-sys]
+version = "=0.3.69"
+features = ['Document', 'Element', 'HtmlElement', 'Node', 'Window']
+
+# [lints]
+# workspace = true
