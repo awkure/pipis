@@ -113,81 +113,6 @@ impl<T: Clone> Clone for ReactiveValue<T> {
 }
 
 //------------------------------------------------------------
-// ComputedValue
-//------------------------------------------------------------
-
-/// A derived reactive value that automatically updates when its dependencies change.
-///
-/// `ComputedValue` is syntactic sugar over `ReactiveValue` + `Effect`. It wraps a computation
-/// function and keeps the result in sync with any reactive values read inside.
-///
-/// # Example
-///
-/// ```
-/// let a = ReactiveValue::new(2);
-/// let b = ReactiveValue::new(3);
-///
-/// let sum = ComputedValue::new("sum", {
-///     let a = a.clone();
-///     let b = b.clone();
-///     move || a.get() + b.get()
-/// });
-///
-/// assert_eq!(sum.get(), 5);
-///
-/// a.set(10);
-/// assert_eq!(sum.get(), 13);
-/// ```
-///
-/// # Without `ComputedValue`
-///
-/// The same behavior can be achieved manually:
-///
-/// ```
-/// let a = ReactiveValue::new(2);
-/// let b = ReactiveValue::new(3);
-///
-/// let sum = ReactiveValue::new(a.get() + b.get());
-/// let _effect = Effect::new("computed:sum", {
-///     let a = a.clone();
-///     let b = b.clone();
-///     let sum = sum.clone();
-///     move || sum.set(a.get() + b.get())
-/// });
-/// ```
-pub struct ComputedValue<T> {
-    name: String,
-    value: ReactiveValue<T>,
-    effect: Effect,
-}
-
-impl<T: Clone + 'static> ComputedValue<T> {
-    pub fn new<F>(name: impl Into<String>, func: F) -> Self
-    where
-        F: Fn() -> T + 'static,
-    {
-        let name = name.into();
-        let value = ReactiveValue::new(func());
-        let signal_clone = value.clone();
-
-        let effect = Effect::new(format!("computed:{}", name), move || {
-            let value = func();
-            signal_clone.set(value);
-        });
-
-        ComputedValue {
-            name,
-            value,
-            effect,
-        }
-    }
-
-    pub fn get(&self) -> T {
-        self.value.get()
-    }
-}
-
-//------------------------------------------------------------
 // Tests
 //------------------------------------------------------------
 
@@ -253,25 +178,5 @@ mod tests {
         trigger.set(1);
         assert_eq!(*outer_runs.borrow(), 2);
         assert_eq!(*inner_runs.borrow(), 3);
-    }
-
-    #[test]
-    fn test_computed_value() {
-        let a = ReactiveValue::new(2);
-        let b = ReactiveValue::new(3);
-
-        let sum = ComputedValue::new("sum", {
-            let a = a.clone();
-            let b = b.clone();
-            move || a.get() + b.get()
-        });
-
-        assert_eq!(sum.get(), 5);
-
-        a.set(10);
-        assert_eq!(sum.get(), 13);
-
-        b.set(7);
-        assert_eq!(sum.get(), 17);
     }
 }

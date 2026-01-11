@@ -4,6 +4,9 @@
     "build": "cargo build --lib --release --target wasm32-unknown-unknown && wasm-bindgen target/wasm32-unknown-unknown/release/pipis.wasm --out-dir pkg --target web",
     "build:counter": "npm run build",
     "serve:counter": "npm run build:counter && cargo run -p counter --bin server",
-    "counter": "npm run serve:counter"
+    "counter": "npm run serve:counter",
+    "build:routing": "wasm-pack build --target web examples/routing",
+    "serve:routing": "npm run build:routing && cargo run -p routing --bin server",
+    "routing": "npm run serve:routing"
   }
 }

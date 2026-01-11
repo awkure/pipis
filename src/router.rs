@@ -32,7 +32,7 @@ impl Router {
             let routes = Rc::clone(&routes);
             let container = container.clone();
             move || {
-                let route = current_route.peek();
+                let route = current_route.get();
                 let render = routes.get(&route).or_else(|| routes.get("/404"));
                 if let Some(render) = render {
                     container.set_text_content(Some(""));

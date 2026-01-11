@@ -1,5 +1,4 @@
 use wasm_bindgen::prelude::*;
-use web_sys::{Document, Window};
 
 mod dom;
 mod effects;

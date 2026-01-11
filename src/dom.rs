@@ -155,3 +155,19 @@ pub fn input(input_type: &str) -> ElementBuilder {
 pub fn img(src: &str) -> ElementBuilder {
     ElementBuilder::new("img").attr("src", src)
 }
+
+pub fn a(href: &str) -> ElementBuilder {
+    ElementBuilder::new("a").attr("href", href)
+}
+
+pub fn nav() -> ElementBuilder {
+    ElementBuilder::new("nav")
+}
+
+pub fn ul() -> ElementBuilder {
+    ElementBuilder::new("ul")
+}
+
+pub fn li() -> ElementBuilder {
+    ElementBuilder::new("li")
+}

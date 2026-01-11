@@ -8,10 +8,22 @@ A reactive Rust framework for building web apps with WebAssembly.
 npm run build
 ```
 
-## Run Counter Example
+## Examples
+
+### Counter
 
 ```bash
 npm run counter
+```
+
+Opens at http://localhost:8080
+
+### Routing
+
+Multi-page app with hash-based routing:
+
+```bash
+npm run routing
 ```
 
 Opens at http://localhost:8080
@@ -26,12 +38,8 @@ pipis/
 │   ├── effects.rs    # Reactive primitives
 │   └── router.rs     # Hash router
 ├── examples/
-│   └── counter/      # Counter example
-│       ├── src/
-│       │   ├── lib.rs
-│       │   └── main.rs
-│       └── static/
-│           └── index.html
+│   ├── counter/      # Counter example
+│   └── routing/      # Multi-page routing example
 └── pkg/              # Built wasm output
 ```
 
